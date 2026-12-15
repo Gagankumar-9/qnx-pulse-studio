@@ -144,3 +144,4 @@ Root scripts:
 └── docs/                         # Reserved documentation directory
 ```
 "# qnx-pulse-studio" 
+"# qnx-pulse-studio" 
