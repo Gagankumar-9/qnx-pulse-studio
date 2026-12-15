@@ -2,6 +2,10 @@
 
 **Real-Time Kernel Telemetry, Capture Replay & POSIX-to-QNX 8.0 Static Analysis Workbench**
 
+- **Live Application (Render):** https://qnx-pulse-studio.onrender.com
+- **Demo Video (YouTube):** https://youtu.be/0i7c15TZquc
+- **Source Repository (GitHub):** https://github.com/Gagankumar-9/qnx-pulse-studio
+
 QNX Pulse Studio is a host-based engineering workbench built for QNX SDP 8.0.0 systems engineers. It combines deterministic Neutrino microkernel telemetry visualization, CLI capture parsing (`pidin`, `traceprinter`, `slog2info`), POSIX-to-QNX C/C++ static code auditing with `qcc`/`q++` build synthesis, and a cross-compilable QNX 8.0 C11 target Resource Manager reference agent — requiring zero non-standard target installation.
 
 ---
@@ -9,25 +13,25 @@ QNX Pulse Studio is a host-based engineering workbench built for QNX SDP 8.0.0 s
 ## Workbench Views
 
 1. **Live Kernel Monitor (`[1]`)**
-   - Resilient WebSocket telemetry stream (`/ws/telemetry`) with bounded 60-frame history and 50-alert ring buffers.
-   - **Thread & Priority Scheduling Matrix**: live 7-thread QNX Neutrino process table (`SCHED_FIFO`, `SCHED_RR`, `SCHED_SPORADIC`, `SCHED_OTHER`), authentic QNX thread states (`STATE_RUNNING`, `STATE_READY`, `STATE_RECEIVE`, `STATE_REPLY`, `STATE_SEND`, `STATE_MUTEX`, `STATE_NANOSLEEP`), priority inheritance boosts (`20 -> 60`), core affinity, and stack headroom.
-   - **Fault-Injection Controls & Kernel Event Explainer**: live injection of `PRIORITY_INVERSION`, `MUTEX_CONTENTION`, `DEADLINE_OVERRUN`, and `RESET` with phase-aware plain-English and QNX kernel API remediation guidance.
-   - **IPC Topology Graph**: native 3-tier SVG `MsgSend`/`MsgReceive` channel map with latency/rate overlays, blocked-mutex arcs, and channel inspection.
-   - **IPC Latency Telemetry & Alert Feed**: Linear/Log percentile chart (`p50`, `p95`, `p99`), `1.0 ms` RT SLA threshold line, anomaly bands, filterable alert feed, and one-click `.md`/`.json` Session Report Exporter.
+  - Resilient WebSocket telemetry stream (`/ws/telemetry`) with bounded 60-frame history and 50-alert ring buffers.
+  - **Thread & Priority Scheduling Matrix**: live 7-thread QNX Neutrino process table (`SCHED_FIFO`, `SCHED_RR`, `SCHED_SPORADIC`, `SCHED_OTHER`), authentic QNX thread states (`STATE_RUNNING`, `STATE_READY`, `STATE_RECEIVE`, `STATE_REPLY`, `STATE_SEND`, `STATE_MUTEX`, `STATE_NANOSLEEP`), priority inheritance boosts (`20 -> 60`), core affinity, and stack headroom.
+  - **Fault-Injection Controls & Kernel Event Explainer**: live injection of `PRIORITY_INVERSION`, `MUTEX_CONTENTION`, `DEADLINE_OVERRUN`, and `RESET` with phase-aware plain-English and QNX kernel API remediation guidance.
+  - **IPC Topology Graph**: native 3-tier SVG `MsgSend`/`MsgReceive` channel map with latency/rate overlays, blocked-mutex arcs, and channel inspection.
+  - **IPC Latency Telemetry & Alert Feed**: Linear/Log percentile chart (`p50`, `p95`, `p99`), `1.0 ms` RT SLA threshold line, anomaly bands, filterable alert feed, and one-click `.md`/`.json` Session Report Exporter.
 
 2. **Trace & Capture Workbench (`[2]`)**
-   - Linear-time parser supporting standalone or combined QNX 8.0 `pidin`, `traceprinter`, and `slog2info` captures.
-   - 3 built-in `/fixtures/*.qnx.log` scenarios (`adas-priority-inversion`, `robotics-servo-mutex`, `automotive-nominal-baseline`) plus drag-and-drop file upload and raw CLI paste ingestion.
-   - Interactive millisecond swimlane timeline scrubber with `0.5x`/`1x`/`2x` playback, anomaly stepping, and cumulative priority-boost replay state.
+- Linear-time parser supporting standalone or combined QNX 8.0 `pidin`, `traceprinter`, and `slog2info` captures.
+  - 3 built-in `/fixtures/*.qnx.log` scenarios (`adas-priority-inversion`, `robotics-servo-mutex`, `automotive-nominal-baseline`) plus drag-and-drop file upload and raw CLI paste ingestion.
+  - Interactive millisecond swimlane timeline scrubber with `0.5x`/`1x`/`2x` playback, anomaly stepping, and cumulative priority-boost replay state.
 
 3. **POSIX -> QNX 8.0 Code Auditor (`[3]`)**
-   - Comment-aware, single-pass `O(n)` static analyzer implementing 12 QNX 8.0 migration, real-time IPC, and safety hygiene rules across C/C++ sources (`.c`, `.h`, `.cpp`, `.hpp`, `.cc`, `.cxx`).
-   - Readiness scoring (`0`–`100`), annotated line-numbered source inspector, and side-by-side Linux-to-QNX migration diff preview.
-   - Dual-architecture (`x86_64` / `aarch64`) `qcc`/`q++` build generator producing sanitized CLI commands, `Makefile`, `CMakeLists.txt`, and `qnx8-toolchain.cmake` (explicitly omitting `-lpthread` and `-lrt`, which QNX 8.0 provides in `libc`).
+- Comment-aware, single-pass `O(n)` static analyzer implementing 12 QNX 8.0 migration, real-time IPC, and safety hygiene rules across C/C++ sources (`.c`, `.h`, `.cpp`, `.hpp`, `.cc`, `.cxx`).
+  - Readiness scoring (`0`–`100`), annotated line-numbered source inspector, and side-by-side Linux-to-QNX migration diff preview.
+  - Dual-architecture (`x86_64` / `aarch64`) `qcc`/`q++` build generator producing sanitized CLI commands, `Makefile`, `CMakeLists.txt`, and `qnx8-toolchain.cmake` (explicitly omitting `-lpthread` and `-lrt`, which QNX 8.0 provides in `libc`).
 
 4. **Target C Agent (`/qnx-agent`, `[4]`)**
-   - Authentic QNX SDP 8.0 C11 Resource Manager registering `/dev/qnxpulse` via `dispatch_create()`, `resmgr_attach()`, and `devctl(..., DCMD_PROC_TIDSTATUS, ...)` using `PTHREAD_PRIO_INHERIT`, `clock_nanosleep`, `TimerTimeout`, and `slog2f()`.
-   - Self-audited live against the backend `auditQnxCode()` engine at `100/100 READY` (`0` findings).
+- Authentic QNX SDP 8.0 C11 Resource Manager registering `/dev/qnxpulse` via `dispatch_create()`, `resmgr_attach()`, and `devctl(..., DCMD_PROC_TIDSTATUS, ...)` using `PTHREAD_PRIO_INHERIT`, `clock_nanosleep`, `TimerTimeout`, and `slog2f()`.
+  - Self-audited live against the backend `auditQnxCode()` engine at `100/100 READY` (`0` findings).
 
 ---
 
@@ -93,7 +97,7 @@ Root scripts:
 
 1. Push the repository to GitHub (`.gitignore` already excludes `node_modules/` and `dashboard/dist/`).
 2. In the Render dashboard, select **New -> Blueprint** and connect the repository (`render.yaml` sets `npm run install:all && npm run build`, `npm start`, and `/api/health` health checks automatically).
-3. Once deployed, Render binds `PORT` on `0.0.0.0` and injects `RENDER_EXTERNAL_URL`; single-port mode automatically serves HTTPS static UI + same-origin `wss://<your-app>.onrender.com/ws/telemetry` from that single URL while keeping strict CORS/WS origin validation intact.
+3. Once deployed, Render binds `PORT` on `0.0.0.0` and injects `RENDER_EXTERNAL_URL`; single-port mode automatically serves HTTPS static UI + same-origin `wss://qnx-pulse-studio.onrender.com/ws/telemetry` from https://qnx-pulse-studio.onrender.com while keeping strict CORS/WS origin validation intact.
 
 ---
 
@@ -144,4 +148,4 @@ Root scripts:
 └── docs/                         # Reserved documentation directory
 ```
 "# qnx-pulse-studio" 
-"# qnx-pulse-studio" 
+"# qnx-pulse-studio"
