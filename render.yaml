@@ -3,11 +3,11 @@ services:
     name: qnx-pulse-studio
     runtime: node
     plan: free
-    buildCommand: npm run install:all && npm run build
+    buildCommand: npm run install:all --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: SERVE_DASHBOARD_DIST
         value: "true"
+      - key: NPM_CONFIG_INCLUDE
+        value: "dev"
