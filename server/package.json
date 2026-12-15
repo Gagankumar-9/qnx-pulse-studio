@@ -1,0 +1,16 @@
+{
+  "name": "qnx-pulse-studio-server",
+  "version": "1.0.0",
+  "description": "Host-based QNX 8.0 Live Telemetry HTTP API and WebSocket telemetry engine for QNX Pulse Studio",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "ws": "^8.18.0"
+  }
+}

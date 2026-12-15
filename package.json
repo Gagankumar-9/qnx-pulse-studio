@@ -1,0 +1,19 @@
+{
+  "name": "qnx-pulse-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/start-studio.mjs",
+    "open": "node scripts/start-studio.mjs --open",
+    "dev": "node scripts/dev-studio.mjs",
+    "build": "node scripts/verify-studio.mjs --build-only",
+    "test": "node scripts/verify-studio.mjs --test-only",
+    "verify": "node scripts/verify-studio.mjs",
+    "install:all": "node scripts/install-all.mjs"
+  }
+}

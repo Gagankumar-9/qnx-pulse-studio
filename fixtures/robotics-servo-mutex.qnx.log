@@ -1,0 +1,36 @@
+# QNX SDP 8.0.0 Capture Pack — 6-DOF Industrial Robotics Servo Controller (aarch64)
+# Sections: pidin | traceprinter | slog2info
+
+=== pidin ===
+     pid tid name               prio STATE       Blocked
+     200   1 safety_plc         62f  RECEIVE     201
+     201   1 servo_ctrl         55f  MUTEX       205
+     202   1 kinematics_eng     44f  READY
+     203   1 ethercat_drv       40f  RUNNING
+     205   1 diag_uploader      15r  RUNNING
+
+=== traceprinter ===
+t:0000200000 us CPU:00 THREAD        THRUNNING       pid:201 tid:1 prio:55 core:0
+t:0000200022 us CPU:01 THREAD        THRUNNING       pid:203 tid:1 prio:40 core:1
+t:0000200038 us CPU:00 COMMUNICATION REPLY_MESSAGE   pid:201 tid:1 target_pid:200 latency_us:22 status:OK
+t:0000800000 us CPU:02 KER_CALL      SYNC_MUTEX_LOCK pid:205 tid:1 mutex_id:0x4a20 holder_pid:205
+t:0001000000 us CPU:00 KER_CALL      SYNC_MUTEX_LOCK pid:201 tid:1 mutex_id:0x4a20 holder_pid:205 latency_us:15
+t:0001000018 us CPU:00 THREAD        THMUTEX         pid:201 tid:1 blocked_on_pid:205 prio:55
+t:0001500000 us CPU:01 THREAD        THRUNNING       pid:202 tid:1 prio:44 core:1
+t:0002000000 us CPU:00 THREAD        THMUTEX         pid:201 tid:1 blocked_on_pid:205 latency_us:1000
+t:0003100000 us CPU:02 THREAD        THRUNNING       pid:205 tid:1 prio:15 core:2
+t:0004200000 us CPU:00 THREAD        SCHED_DEADLINE  pid:201 tid:1 missed_tick_us:1000 latency_us:3200
+t:0005150000 us CPU:02 KER_CALL      SYNC_MUTEX_UNLK pid:205 tid:1 mutex_id:0x4a20 latency_us:4150
+t:0005150020 us CPU:00 THREAD        THRUNNING       pid:201 tid:1 prio:55 core:0
+t:0005150045 us CPU:00 COMMUNICATION REPLY_MESSAGE   pid:201 tid:1 target_pid:200 latency_us:45 status:RECOVERED
+t:0006000000 us CPU:00 COMMUNICATION SND_MESSAGE     pid:201 tid:1 target_pid:200 chid:2 latency_us:24
+t:0006000026 us CPU:01 COMMUNICATION REPLY_MESSAGE   pid:200 tid:1 target_pid:201 latency_us:26 status:OK
+t:0006500000 us CPU:01 THREAD        THRUNNING       pid:203 tid:1 prio:40 core:1
+t:0007000000 us CPU:00 THREAD        THRUNNING       pid:201 tid:1 prio:55 core:0
+t:0007000021 us CPU:00 COMMUNICATION REPLY_MESSAGE   pid:201 tid:1 target_pid:200 latency_us:21 status:OK
+
+=== slog2info ===
+Dec 11 18:14:10.020          servo_ctrl.201                 motion_rt*     5  INFO: 6-DOF EtherCAT servo cycle locked at 1000 us period on aarch64
+Dec 11 18:14:11.001          servo_ctrl.201                 motion_rt*     3  WARNING: Thread servo_ctrl (pid 201, 55f) blocked in STATE_MUTEX on telemetry ring lock 0x4a20 held by diag_uploader (pid 205, 15r)
+Dec 11 18:14:14.200          servo_ctrl.201                 motion_rt*     2  ERROR: 1 ms servo control loop deadline miss (stall 4150 us); mutex lacks PTHREAD_PRIO_INHERIT protocol
+Dec 11 18:14:15.150          diag_uploader.205              diag_buf       5  INFO: Released shared ringbuffer mutex 0x4a20; servo_ctrl resumed normal 1 kHz cadence

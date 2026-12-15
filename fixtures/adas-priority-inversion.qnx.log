@@ -1,0 +1,43 @@
+# QNX SDP 8.0.0 Capture Pack — Automotive ADAS Emergency Braking ECU (x86_64)
+# Sections: pidin | traceprinter | slog2info
+
+=== pidin ===
+     pid tid name               prio STATE       Blocked
+     101   1 brake_ctrl         60f  REPLY       104
+     102   1 lidar_fusion       48f  RUNNING
+     103   1 can_bus_drv        38f  RUNNING
+     104   1 ipc_broker         20f->60f RUNNING
+     105   1 slog2_daemon       18r  RECEIVE     1
+     106   1 telemetry_sync     15s  NANOSLEEP
+     107   1 cluster_ui         10o  READY
+
+=== traceprinter ===
+t:0000100000 us CPU:00 COMMUNICATION SND_MESSAGE   pid:101 tid:1 target_pid:104 chid:3 msg_bytes:64
+t:0000100018 us CPU:00 COMMUNICATION RECEIVE_MSG   pid:104 tid:1 source_pid:101 chid:3 latency_us:18
+t:0000100042 us CPU:00 COMMUNICATION REPLY_MESSAGE pid:104 tid:1 target_pid:101 latency_us:24 status:OK
+t:0000500000 us CPU:01 THREAD        THRUNNING     pid:102 tid:1 prio:48 core:1
+t:0000500022 us CPU:02 THREAD        THRUNNING     pid:103 tid:1 prio:38 core:2
+t:0001000000 us CPU:00 COMMUNICATION SND_MESSAGE   pid:101 tid:1 target_pid:104 chid:3 msg_bytes:64
+t:0001000035 us CPU:00 THREAD        THREADY       pid:104 tid:1 prio:20 reason:PREEMPTED_BY_MEDIUM_LOAD
+t:0001002400 us CPU:01 KER_CALL      MSG_RECEIVEV  pid:102 tid:1 latency_us:36
+t:0001005100 us CPU:02 COMMUNICATION SND_MESSAGE   pid:103 tid:1 target_pid:104 chid:5 msg_bytes:128
+t:0001009420 us CPU:00 COMMUNICATION REPLY_WAIT    pid:101 tid:1 target_pid:104 latency_us:9420 reason:PRIO_INVERSION
+t:0002200000 us CPU:00 COMMUNICATION SND_MESSAGE   pid:101 tid:1 target_pid:104 chid:3 msg_bytes:64
+t:0002209180 us CPU:00 COMMUNICATION REPLY_WAIT    pid:101 tid:1 target_pid:104 latency_us:9180 reason:PRIO_INVERSION
+t:0003500000 us CPU:00 THREAD        THPRI_CHANGE  pid:104 tid:1 old_prio:20 new_prio:60 reason:PRIO_INHERIT
+t:0003500014 us CPU:00 THREAD        THRUNNING     pid:104 tid:1 prio:60 core:0
+t:0003500285 us CPU:00 COMMUNICATION REPLY_MESSAGE pid:104 tid:1 target_pid:101 latency_us:285 status:DRAINED
+t:0004100000 us CPU:00 COMMUNICATION SND_MESSAGE   pid:101 tid:1 target_pid:104 chid:3 msg_bytes:64
+t:0004100031 us CPU:00 COMMUNICATION REPLY_MESSAGE pid:104 tid:1 target_pid:101 latency_us:31 status:OK
+t:0005100000 us CPU:00 COMMUNICATION SND_MESSAGE   pid:101 tid:1 target_pid:104 chid:3 msg_bytes:64
+t:0005100028 us CPU:00 COMMUNICATION REPLY_MESSAGE pid:104 tid:1 target_pid:101 latency_us:28 status:OK
+t:0006100000 us CPU:00 THREAD        THPRI_CHANGE  pid:104 tid:1 old_prio:60 new_prio:20 reason:REPLY_COMPLETED
+t:0006100026 us CPU:00 COMMUNICATION REPLY_MESSAGE pid:104 tid:1 target_pid:101 latency_us:26 status:OK
+
+=== slog2info ===
+Dec 11 18:10:00.100          brake_ctrl.101                 adas_ctrl*     5  INFO: Emergency braking loop nominal on core 0 (28 us MsgSend baseline)
+Dec 11 18:10:01.009          brake_ctrl.101                 adas_ctrl*     1  CRITICAL: MsgSend(/dev/qnxpulse/brake) stalled 9420 us in STATE_REPLY waiting on ipc_broker (pid 104)
+Dec 11 18:10:01.012          procnto.1                      kernel_slog    3  WARNING: Priority inversion detected: pid 101 (60f) blocked behind pid 104 (20f) preempted by lidar_fusion (48f)
+Dec 11 18:10:03.500          procnto.1                      kernel_slog    5  INFO: QNX priority inheritance boosted ipc_broker (pid 104) 20f -> 60f to drain /dev/qnxpulse backlog
+Dec 11 18:10:04.100          brake_ctrl.101                 adas_ctrl*     5  INFO: IPC round-trip latency normalized to 31 us following priority inheritance mitigation
+Dec 11 18:10:06.100          ipc_broker.104                 qnxpulse*      5  INFO: Channel /dev/qnxpulse/brake drained; ipc_broker restored to base priority 20f
